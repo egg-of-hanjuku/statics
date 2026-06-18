@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Statics</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h1 id="情報確率統計-分布まとめ">情報確率統計 分布まとめ</h1>
+<ol type="1">
+<li><strong>正規分布</strong></li>
+</ol>
+<ul>
+<li><p>確率密度関数<br> <span class="math inline">\(p(x) =
+\dfrac{1}{\sqrt{2πσ^2}}\exp(-\dfrac{(x-μ)^2}{2σ^2})\)</span><br> &gt;μ :
+平均<br> &gt;σ : 標準偏差</p></li>
+<li><p>標準化正規分布<br> <span class="math inline">\(p(x) =
+\dfrac{1}{\sqrt{2π}}\exp(-\dfrac{x^2}{2})\)</span> <hr></p></li>
+</ul>
+<ol start="2" type="1">
+<li><strong>一様分布</strong></li>
+</ol>
+<ul>
+<li><p>離散一様分布<br> <span class="math inline">\(p(x) = \left\{
+  \begin{aligned}
+  &amp;\frac{1}{b-a+1}&amp; (a\le x\le b)\\
+  &amp;0 &amp; (その他)
+  \end{aligned}
+\right.\)</span><br><br> <span class="math inline">\(E[x] =
+\displaystyle\sum_{i=0}^{b-a}
+(a+i)\dfrac{1}{b-a+1}=\dfrac{a+b}{2}\)</span><br><br> <span
+class="math inline">\(\begin{aligned} V[x] &amp;=
+\displaystyle\sum_{i=0}^{b-a}
+(a+i-\dfrac{a+b}{2})^2\dfrac{1}{b-a+1}\\&amp;=\dfrac{(b-a+1)^2-1}{12}
+\end{aligned}\)</span></p></li>
+<li><p>連続一様分布<br> <span class="math inline">\(p(x) = \left\{
+  \begin{aligned}
+  &amp;\frac{1}{b-a}&amp; (a\le x\le b)\\
+  &amp;0 &amp; (その他)
+  \end{aligned}
+\right.\)</span><br><br> <span class="math inline">\(E[x] =
+\displaystyle\int_{a}^{b}
+x\;\dfrac{1}{b-a}=\dfrac{a+b}{2}\)</span><br><br> <span
+class="math inline">\(\begin{aligned} V[x] &amp;=
+\displaystyle\int_{a}^{b}
+(x-\dfrac{a+b}{2})^2\;\dfrac{1}{b-a}\\&amp;=\dfrac{(b-a)^2}{12}
+\end{aligned}\)</span><br><br> <span
+class="math inline">\(\begin{aligned}
+M_x(t)&amp;=\displaystyle\int_{a}^{b}e^{tx}\;\dfrac{1}{b-a}\;dx\\
+&amp;=\dfrac{1}{b-a}\;\dfrac{1}{t}\;(e^{tb}-e^{ta})\\
+&amp;=\dfrac{e^{tb}-e^{ta}}{t(b-a)}
+\end{aligned}\)</span></p>
+<ul>
+<li>積率母関数の微分はロピタルを用いる <hr></li>
+</ul></li>
+</ul>
+<ol start="3" type="1">
+<li><p><strong>二項分布</strong><br> <span class="math inline">\(\left\{
+\begin{aligned}
+&amp;成功：p\\
+&amp;失敗：1-p\end{aligned}
+\right.\)</span><br> の試行を独立に<span
+class="math inline">\(n\)</span>回繰り返したとき、<span
+class="math inline">\(x\)</span>回成功する確率の分布<br><br> <span
+class="math inline">\(p(x)={}_n\mathrm{C}_x\;p^x(1-p)^{n-x}\)</span>&lt;
+<hr></p></li>
+<li><p><strong>ポアソン分布</strong><br> <span
+class="math inline">\(p(x)=\dfrac{λ^xe^{-λ}}{x!}\)</span>(確率質量)<br><br>
+<span class="math inline">\(\begin{aligned}
+M_x(t)&amp;=\displaystyle\sum_{x=0}^{∞}e^{tx}\;\dfrac{λ^xe^{-λ}}{x!}\\
+&amp;=e^{-λ}\displaystyle\sum_{x=0}^{∞}\;\dfrac{(e^tλ)^x}{x!}\\
+&amp;後半がeのテイラー展開になっている\\
+&amp;=e^{-λ}e^{(e^tλ)}\\
+&amp;=\exp(λ\;(e^t-1))
+\end{aligned}\)</span> <hr></p></li>
+<li><p><strong>指数分布</strong><br> 単位時間中に平均<span
+class="math inline">\(λ\)</span>回起こる事象が次に起こるまでの時間<span
+class="math inline">\(x\)</span>が従う分布<br><br> <span
+class="math inline">\(p(x)=λe^{-λx}\;(x\ge0)\)</span> <br><br> <span
+class="math inline">\(\begin{aligned}
+M_x(t)&amp;=\displaystyle\int_{0}^{∞}e^{tx}\;λe^{-λx}\; dx\\
+&amp;=λ\displaystyle\int_{0}^{∞}e^{(t-λ)x}\\
+&amp;=λ\left[\dfrac{1}{t-λ}\;e^{(t-λ)x}\right]_{0}^{∞}\\
+&amp;=-\dfrac{λ}{t-λ}\;(t-λ&lt;0)\\
+&amp;=\dfrac{λ}{λ-t}\;(λ-t&gt;0)
+\end{aligned}\)</span><br><br> <span
+class="math inline">\(E[X]=\dfrac{1}{λ}\)</span><br><br> <span
+class="math inline">\(V[X]=\dfrac{1}{λ^2}\)</span> <hr></p></li>
+<li><p><strong>ガンマ分布</strong><br> 単位時間中に平均<span
+class="math inline">\(λ\)</span>回起こる事象が<span
+class="math inline">\(α\)</span>回起こるまでの時間<span
+class="math inline">\(x\)</span>が従う分布<br><br> <span
+class="math inline">\(p(x)=\dfrac{λ^α}{Γ(α)}x^{α-1}e^{-λx}\;(x\ge0)\)</span>
+<br><br> <span class="math inline">\(\begin{aligned}
+M_x(t)&amp;=\displaystyle\int_{0}^{∞}e^{tx}\dfrac{λ^α}{Γ(α)}x^{α-1}e^{-λx}\;
+dx\\
+&amp;=\dfrac{λ^α}{Γ(α)}\displaystyle\int_{0}^{∞}x^{α-1}e^{-(λ-t)x}\;dx\\
+&amp;T=(λ-t)xと置換\\
+&amp;x=\dfrac{T}{λ-t}\;,\;dx=\dfrac{dT}{λ-t}\\
+&amp;=\dfrac{λ^α}{Γ(α)}\displaystyle\int_{0}^{∞}\dfrac{T^{α-1}}{(λ-t)^{α-1}}e^{-T}\;\dfrac{dT}{λ-t}\\
+&amp;=\dfrac{λ^α}{Γ(α)\;(λ-t)^{α}}\displaystyle\int_{0}^{∞}T^{α-1}e^{-T}\;dT\\
+&amp;=\dfrac{λ^α}{Γ(α)\;(λ-t)^{α}}Γ(α)\\
+&amp;=\dfrac{λ^α}{(λ-t)^{α}}
+\end{aligned}\)</span><br><br> <span
+class="math inline">\(E[X]=\dfrac{α}{λ}\)</span><br><br> <span
+class="math inline">\(V[X]=\dfrac{α}{λ^2}\)</span> <hr></p></li>
+<li><p><strong>カイ二乗分布</strong><br>
+正規分布に従うn個の確率変数<span
+class="math inline">\(χ_1...χ_n\)</span>について、<span
+class="math inline">\(Z=\displaystyle\sum_{i=1}^{n}χ_i^2\)</span>の従う分布
+&gt;ガンマ分布の<br><span
+class="math inline">\(α=\frac{n}{2}\)</span><br>$ λ=$<br>のとき</p>
+<p><span
+class="math inline">\(p(x)=\dfrac{x^{\frac{n}{2}-1}e^{-\frac{x}{2}}}{Γ(\dfrac{n}{2})\;2^{\frac{n}{2}}}\;(x\ge0)\)</span><br><br>
+<span class="math inline">\(E[X]=n\)</span><br><br> <span
+class="math inline">\(V[X]=2n\)</span></p></li>
+</ol>
+</body>
+</html>
