@@ -11,12 +11,12 @@ $p(x) = \dfrac{1}{\sqrt{2π}}\exp(-\dfrac{x^2}{2})$
 ***
 2. **一様分布**
 - 離散一様分布<br>
-$p(x) = \left\{
+$$p(x) = \left\{
     \begin{aligned}
     &\frac{1}{b-a+1}& (a\le x\le b)\\
     &0 & (その他)
     \end{aligned}
-\right.$<br><br>
+\right.$$<br><br>
 $E[x] = \displaystyle\sum_{i=0}^{b-a} (a+i)\dfrac{1}{b-a+1}=\dfrac{a+b}{2}$<br><br>
 $\begin{aligned} V[x] &= \displaystyle\sum_{i=0}^{b-a} (a+i-\dfrac{a+b}{2})^2\dfrac{1}{b-a+1}\\&=\dfrac{(b-a+1)^2-1}{12} \end{aligned}$
 
@@ -47,12 +47,12 @@ $\left\{
 ***
 4. **ポアソン分布**<br>
     $p(x)=\dfrac{λ^xe^{-λ}}{x!}$(確率質量)<br><br>
-    $\begin{aligned} M_x(t)&=\displaystyle\sum_{x=0}^{∞}e^{tx}\;\dfrac{λ^xe^{-λ}}{x!}\\
+    $$\begin{aligned} M_x(t)&=\displaystyle\sum_{x=0}^{∞}e^{tx}\;\dfrac{λ^xe^{-λ}}{x!}\\
     &=e^{-λ}\displaystyle\sum_{x=0}^{∞}\;\dfrac{(e^tλ)^x}{x!}\\
     &後半がeのテイラー展開になっている\\
     &=e^{-λ}e^{(e^tλ)}\\
     &=\exp(λ\;(e^t-1))
-    \end{aligned}$
+    \end{aligned}$$
 ***
 5. **指数分布**<br>
     単位時間中に平均$λ$回起こる事象が次に起こるまでの時間$x$が従う分布<br><br>
