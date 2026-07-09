@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+
+        <script>
+            MathJax = {
+                tex: {
+                    inlineMath: [['$', '$'], ['\\(', '\\)']]
+                }
+            };
+        </script>
+
+        <script async
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+        </script>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="main">
+            <div class="solve_box">
+                <div id="solve_btn">解法を非表示</div>
+                <div id="solve">
+                    <p>以下のようなデータが与えられていたとする</p>
+                    <table>
+                        <tr>
+                            <td>$x_1$</td><td>$x_2$</td><td>$x_3$</td><td class="noborder">$\cdots$</td><td>$x_n$</td>
+                        </tr>
+                        <tr>
+                            <td>$y_1$</td><td>$y_2$</td><td>$y_3$</td><td class="noborder">$\cdots$</td><td>$y_n$</td>
+                        </tr>
+                    </table>
+                    <p>
+                        最小二乗近似による最尤法で近似式を求めるとする<br>
+                        式の次数を定め、$f(x)$とすると、( $f(x)=ax^m+bx^{m-1}+\cdots+c$ )<br>
+                        $\sum\limits^{n}_{i=1} (y_i-f(x_i))^2$ を最小とする$f(x)$の係数を求めることを考える。
+                    </p>
+                    <p>
+                        $n$は1以上の定数のため、上式を$n$で割って、<br>
+                        $\dfrac{1}{n}\sum\limits^{n}_{i=1} (y_i-f(x_i))^2$ が最小となるときと同義である。
+                    </p>
+                    <p>
+                        これが最小であるには、各係数で変微分した結果が0であればよい。
+                    </p>
+                    <p>
+                        つまり、<br>
+                        $\dfrac{∂}{∂a}\dfrac{1}{n}\sum\limits^{n}_{i=1} (y_i-f(x_i))^2=0$<br>
+                        $\dfrac{∂}{∂b}\dfrac{1}{n}\sum\limits^{n}_{i=1} (y_i-f(x_i))^2=0$<br>$\qquad\vdots$<br>
+                        $\dfrac{∂}{∂c}\dfrac{1}{n}\sum\limits^{n}_{i=1} (y_i-f(x_i))^2=0$<br>
+                        を満たす$a,b,\cdots,c$を求めればよい。
+                    </p>
+                    <p>
+                        $\dfrac{∂}{∂a}$の場合、<br>
+                        $\begin{align}
+                        &\dfrac{∂}{∂a}\dfrac{1}{n}\sum\limits^{n}_{i=1} (y_i-f(x_i))^2\\
+                        &=\dfrac{∂}{∂a}\dfrac{1}{n}\sum\limits^{n}_{i=1} \{2(y_i-f(x_i))*\dfrac{∂}{∂a}(y_i-f(x_i))\}\\
+                        &=\dfrac{1}{n}\sum\limits^{n}_{i=1} \{2(y_i-f(x_i))*(-\dfrac{∂}{∂a}f(x_i))\}\\
+                        &=\dfrac{1}{n}\sum\limits^{n}_{i=1} \{2(y_i-(ax^m_i+bx^{m-1}_i+\cdots+c))*(-\dfrac{∂}{∂a}(ax^m_i+bx^{m-1}_i+\cdots+c))\}\\
+                        &=\dfrac{1}{n}\sum\limits^{n}_{i=1} \{2(y_i-(ax^m_i+bx^{m-1}_i+\cdots+c))*(-x^m_i)\}\\
+                        &=\dfrac{1}{n}\sum\limits^{n}_{i=1} \{-2x^m_i(y_i-(ax^m_i+bx^{m-1}_i+\cdots+c))\}\\
+                        &=\dfrac{1}{n}\sum\limits^{n}_{i=1} \{-2(x^m_iy_i-(ax^{2m}_i+bx^{2m-1}_i+\cdots+cx^m_i))\}\\
+                        &=-2(\overline{x^my}-(a\overline{x^{2m}}+b\overline{x^{2m-1}}+\cdots+c\overline{x^m}))=0\\
+                        &⇒a\overline{x^{2m}}+b\overline{x^{2m-1}}+\cdots+c\overline{x^m}=\overline{x^my}
+                        \end{align}$<br>
+                        このように変形される。
+                    </p>
+                    <p>
+                        他の係数も同様に変形すると、合成関数の微分の後ろの項の次数のみが変化していることが分かる。<br>
+                        つまり、以下の連立方程式が導ける。<br>
+                        $\begin{equation}
+                        \left\{ \,
+                            \begin{aligned}
+                                &a\overline{x^{2m}}&+&b\overline{x^{2m-1}}&+&\cdots&+&c\overline{x^m}&=&\overline{x^my}\\
+                                &a\overline{x^{2m-1}}&+&b\overline{x^{2m-2}}&+&\cdots&+&c\overline{x^{m-1}}&=&\overline{x^{m-1}y}\\
+                                &&&&\vdots\\
+                                &a\overline{x^{m}}&+&b\overline{x^{m-1}}&+&\cdots&+&c&=&\overline{y}\\
+                            \end{aligned}
+                        \right.
+                        \end{equation}$
+                    </p>
+                    <p>
+                        この連立方程式を行列で表すと、以下のようになる。<br>
+                        $
+                        \begin{pmatrix} 
+                            \overline{x^{2m}} & \overline{x^{2m-1}} & \dots  & \overline{x^{m}} \\
+                            \overline{x^{2m-1}} & \overline{x^{2m-2}} & \dots  & \overline{x^{m-1}} \\
+                            \vdots & \vdots & \ddots & \vdots \\
+                            \overline{x^{m}} & \overline{x^{m-1}} & \dots  & 1
+                        \end{pmatrix}
+                        \begin{pmatrix} 
+                            a\\b\\\vdots\\c\\
+                        \end{pmatrix}
+                        =
+                        \begin{pmatrix} 
+                            \overline{x^my}\\
+                            \overline{x^{m-1}y}\\
+                            \vdots\\
+                            \overline{y}
+                        \end{pmatrix}
+                        $<br>
+                        これを解くことで、係数が求まり、$f(x)$が一位に定まる。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <script src="./script.js"></script>
+    </body>
+</html>
